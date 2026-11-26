@@ -1,0 +1,154 @@
+Q1. What will be the output?
+console.log(typeof null);
+console.log(typeof NaN);
+console.log(typeof []);
+Ans) B. object, number, object
+
+Q2. Predict the output.
+console.log(2 + "203");
+console.log(403 - "203");
+console.log(2 * "12abc");
+Ans) B. 205, 200, NaN
+
+Q3. Which statement about let, const, and var is correct?
+Ans) D. let and const are block-scoped, while var is function-scoped.
+
+Q4. What is the output?
+let score = 12;
+if (score > 10) {
+var result = "Pass";
+let status = "Eligible";
+}
+console.log(result);
+console.log(status);
+Ans)B. Pass, followed by a ReferenceError
+
+Q5. Which loop is most suitable when you need to iterate over the values of an array?
+Ans)B. for...of
+
+Q6. What is the main difference between return and console.log() inside a function?
+Ans)C. return sends a value back to the caller; console.log() displays a value.
+
+Q7. What does the rest parameter do in this function?
+function calculateTotal(...prices) {
+return prices.length;
+}
+Ans)C. Expands an existing array into arguments.
+
+Q8. Which statement about arrow functions and “this” is correct?
+Ans)
+
+Q9. Operators and type coercion
+Predict the output of each statement and explain why the results differ.
+console.log("5" + 2);
+console.log("5" - 2);
+console.log(true + 2);
+console.log(Boolean("false"));
+
+Ans) (a)52,(b)3,(C)3,(d)true
+
+Q10. Scope and variable declarations
+Write the output in order. Explain why amount and discount behave differently.
+var amount = 100;
+function calculate() {
+var amount = 200;
+let discount = 20;
+if (true) {
+var amount = 300;
+let discount = 50;
+console.log(amount, discount);
+}
+console.log(amount, discount);
+}
+calculate();
+console.log(amount);
+
+Ans) 300,50
+     300,20
+     100
+
+Q11. Functions and return values
+What will be printed? Rewrite the function so that result stores the calculated price.
+function calculatePrice(price, quantity) {
+console.log(price * quantity);
+}
+const result = calculatePrice(100, 3);
+console.log(result);
+
+Ans) 300
+
+Q12. Array mutation
+Predict the output. Why are modifications to the array allowed even though it was declared using const?
+const products = ["Milk", "Bread", "Rice"];
+products[1] = "Eggs";
+products.push("Oil");
+console.log(products);
+console.log(products.length);
+
+Ans) ["Milk", "Egg", "Rice","oil"];
+     4
+
+Q13. Object methods and this
+Predict the output. What does this refer to during this method call?
+const employee = {
+name: "Aman",
+salary: 30000,
+showDetails() {
+console.log(this.name, this.salary);
+}
+};
+employee.showDetails();
+
+Ans) Aman,30000
+  
+Q14. Rest parameters and spread syntax
+Predict both outputs and explain the difference between the two function calls.
+function addNumbers(...numbers) {
+return numbers.length;
+}
+const values = [10, 20, 30, 40];
+console.log(addNumbers(values));
+console.log(addNumbers(...values));
+Ans) 1,4
+
+Q15. Fix the variable scope issue
+The developer wants to print the message after the if block, but the code produces an error. Identify the error,
+correct the code, and explain why the original code fails.
+if (true) {
+let message = "Order placed successfully";
+}
+
+console.log(message);
+
+Ans) let message;
+
+if (true) {
+    message = "Order placed successfully";
+}
+
+console.log(message);
+
+Reason- let is block scope and accessible only inside if block
+
+Q16. Fix the shopping cart calculation
+Identify the logical error, correct the loop, and explain why the original code produces an incorrect result.
+function calculateCartTotal(...prices) {
+let total = 0;
+for (let i = 0; i <= prices.length; i++) {
+total += prices[i];
+}
+return total;
+}
+console.log(calculateCartTotal(100, 200, 300));
+
+Ans) function calculateCartTotal(...prices) {
+let total = 0;
+for (let i = 0; i < prices.length; i++) {
+total += prices[i];
+}
+return total;
+}
+console.log(calculateCartTotal(100, 200, 300));
+
+length of prices is 3 but loop is starting from 0 till  equal to length and hence loop will run 4 times
+
